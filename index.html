@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة الكابتن حسام عياد | Captain Hussam Ayad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #C9A227; --dark: #050505; --accent: #111; }
+        body { background-color: var(--dark); color: #e0e0e0; font-family: 'Cairo', sans-serif; margin: 0; line-height: 2.2; scroll-behavior: smooth; transition: 0.5s; }
+        
+        /* زر تبديل اللغة والمرشد الصوتي */
+        .top-controls { position: fixed; top: 20px; left: 20px; z-index: 1000; display: flex; gap: 10px; }
+        .btn-control { background: var(--gold); color: black; border: none; padding: 10px 20px; border-radius: 50px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3); }
+
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+        .hero { height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-bottom: 5px solid var(--gold); background: linear-gradient(rgba(0,0,0,0.8), #000); }
+        .hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); color: var(--gold); font-family: 'Amiri', serif; }
+
+        .section-box { background: var(--accent); padding: 40px; border-radius: 30px; border-right: 15px solid var(--gold); margin-bottom: 40px; }
+        .text-content { font-size: 1.3rem; text-align: justify; white-space: pre-line; }
+
+        .corporate-call { border: 2px solid var(--gold); padding: 40px; border-radius: 30px; margin-top: 60px; text-align: center; background: #0a0a0a; }
+        .footer-sign { padding: 60px 20px; text-align: center; border-top: 1px solid #222; margin-top: 50px; }
+        
+        /* تنسيق خاص للإنجليزي */
+        .en-mode { direction: ltr !important; text-align: left !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .en-mode .section-box { border-right: none; border-left: 15px solid var(--gold); }
+    </style>
+</head>
+<body>
+
+<div class="top-controls">
+    <button class="btn-control" onclick="toggleLanguage()" id="langBtn">English</button>
+    <button class="btn-control" onclick="readText()"><i class="fas fa-volume-up"></i></button>
+</div>
+
+<div class="hero">
+    <h1 id="heroTitle">الكابتن حسام عياد: مؤسسة الإنجاز وصناعة المجد</h1>
+    <p id="heroSub">توثيق مسيرة بطل أهل الهمة - إعداد يوسف جبرين</p>
+</div>
+
+<div class="container">
+    
+    <div class="section-box">
+        <h2 id="storyTitle" style="color:var(--gold); font-family:'Amiri'">📜 ملحمة القارات وعطاء السنين</h2>
+        <div id="storyText" class="text-content">
+            لم تكن مسيرة الكابتن حسام عياد مجرد تدريب رياضي، بل هي صرح من الإرادة عبر حدود القارات ووصل إلى منصات التتويج العالمية. بقلب القائد، احتضن الكابتن ودرب مئات الأشخاص من ذوي الاحتياجات الخاصة على مدار سنوات طويلة، محولاً التحديات إلى قصص نجاح تدرس.
+
+            لقد كان الأب الروحي للبطل حمزة الدابوبي الذي نال الوسام الملكي من جلالة الملك عبدالله الثاني، والمشرف على تفوق البطلة مجد الهنداوي التي نالت وسام أهل الهمة. أثبت الكابتن أن الإعاقة لا تقيد الروح، وأن "مصنع الأبطال" في نادي أبو نصير سيظل شاهداً على إنجازات رفعت علم الأردن عالياً منذ ما قبل عام 2018.
+        </div>
+    </div>
+
+    <div class="corporate-call">
+        <h3 id="callTitle" style="color:var(--gold)">📢 دعوة للشراكة ودعم التميز</h3>
+        <p id="callText" class="text-content">
+            نتوجه بهذه الدعوة للشركات الوطنية الكبرى للمساهمة في تحديث البنية التحتية لهذا الصرح الرياضي (نادي أبو نصير)، وتحديداً صيانة السقف وإعادة تأهيل المداخل والدرج، لضمان بيئة آمنة واحترافية لمئات الأبطال من ذوي الاحتياجات الخاصة والمكفوفين.
+        </p>
+        <p style="font-weight:bold; font-size:1.5rem; color:var(--gold)">Tel: 0796841496</p>
+    </div>
+
+</div>
+
+<div class="footer-sign">
+    <h3 id="footerName">بواسطة الطالب: يوسف جبرين</h3>
+    <p id="footerYear">2026 - تحية وفاء وتقدير</p>
+</div>
+
+<script>
+    let currentLang = 'ar';
+
+    const translations = {
+        en: {
+            btn: "العربية",
+            heroTitle: "Captain Hussam Ayad: Institution of Achievement",
+            heroSub: "Documenting the Journey of a Hero - By Yousef Jibreen",
+            storyTitle: "📜 Epic of Continents & Years of Giving",
+            storyText: "Captain Hussam Ayad's journey has never been just sports training; it is a monument of will that crossed borders and reached global podiums. With a leader's heart, the Captain has trained hundreds of people with special needs over many years, turning challenges into legendary success stories.\n\nHe was the mentor for champion Hamza Al-Daboubi, who received the Royal Medal from HM King Abdullah II, and oversaw the excellence of Majd Al-Hindawi, recipient of the 'Ahel Al-Himma' award. The Captain proved that disability does not restrict the soul, and his academy remains a witness to achievements that raised Jordan's flag high.",
+            callTitle: "📢 Strategic Partnership Call",
+            callText: "We invite major national companies to contribute to modernizing the infrastructure of this sports landmark (Abu Nuseir Club), specifically roof maintenance and entrance rehabilitation, to ensure a safe and professional environment for hundreds of champions with special needs.",
+            footerName: "By Student: Yousef Jibreen",
+            footerYear: "2026 - A Tribute of Loyalty"
+        },
+        ar: {
+            btn: "English",
+            heroTitle: "الكابتن حسام عياد: مؤسسة الإنجاز وصناعة المجد",
+            heroSub: "توثيق مسيرة بطل أهل الهمة - إعداد يوسف جبرين",
+            storyTitle: "📜 ملحمة القارات وعطاء السنين",
+            storyText: "لم تكن مسيرة الكابتن حسام عياد مجرد تدريب رياضي، بل هي صرح من الإرادة عبر حدود القارات ووصل إلى منصات التتويج العالمية. بقلب القائد، احتضن الكابتن ودرب مئات الأشخاص من ذوي الاحتياجات الخاصة على مدار سنوات طويلة، محولاً التحديات إلى قصص نجاح تدرس.\n\nلقد كان الأب الروحي للبطل حمزة الدابوبي الذي نال الوسام الملكي من جلالة الملك عبدالله الثاني، والمشرف على تفوق البطلة مجد الهنداوي التي نالت وسام أهل الهمة. أثبت الكابتن أن الإعاقة لا تقيد الروح، وأن \"مصنع الأبطال\" في نادي أبو نصير سيظل شاهداً على إنجازات رفعت علم الأردن عالياً منذ ما قبل عام 2018.",
+            callTitle: "📢 دعوة للشراكة ودعم التميز",
+            callText: "نتوجه بهذه الدعوة للشركات الوطنية الكبرى للمساهمة في تحديث البنية التحتية لهذا الصرح الرياضي (نادي أبو نصير)، وتحديداً صيانة السقف وإعادة تأهيل المداخل والدرج، لضمان بيئة آمنة واحترافية لمئات الأبطال من ذوي الاحتياجات الخاصة والمكفوفين.",
+            footerName: "بواسطة الطالب: يوسف جبرين",
+            footerYear: "2026 - تحية وفاء وتقدير"
+        }
+    };
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        const root = document.getElementById('mainHtml');
+        const content = translations[currentLang];
+
+        // تحديث النصوص
+        document.getElementById('langBtn').innerText = content.btn;
+        document.getElementById('heroTitle').innerText = content.heroTitle;
+        document.getElementById('heroSub').innerText = content.heroSub;
+        document.getElementById('storyTitle').innerText = content.storyTitle;
+        document.getElementById('storyText').innerText = content.storyText;
+        document.getElementById('callTitle').innerText = content.callTitle;
+        document.getElementById('callText').innerText = content.callText;
+        document.getElementById('footerName').innerText = content.footerName;
+        document.getElementById('footerYear').innerText = content.footerYear;
+
+        // تبديل الاتجاه
+        if (currentLang === 'en') {
+            root.dir = 'ltr';
+            root.classList.add('en-mode');
+        } else {
+            root.dir = 'rtl';
+            root.classList.remove('en-mode');
+        }
+    }
+
+    function readText() {
+        window.speechSynthesis.cancel();
+        const text = document.body.innerText;
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
+        msg.rate = 0.9;
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+
+</body>
+</html>
